@@ -1506,3 +1506,5 @@ html[data-theme=light] body.is-pdf{--bg:#eceef1;background:var(--bg)}
 /* 12-10 홈 카드 제목 = 상세(PDF 보기) 제목과 같은 크기·굵기, 회사/유형 줄 삭제 */
 .is-index .item-title{font-size:clamp(26px,3.2vw,40px);font-weight:600;line-height:1.25;letter-spacing:-.02em}
 .is-index .item-line{margin-top:14px}
+.is-index .item-line{font-size:18px;line-height:1.6;opacity:.75}
+@media (max-width:720px){.is-index .item-line{font-size:15px}.is-index .item-line br{display:none}}
