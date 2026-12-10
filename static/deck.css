@@ -3245,3 +3245,10 @@ em.xl{display:block;margin-top:calc(6*var(--u));font-style:normal;font-size:calc
 .v-chg-ft span{text-decoration:none}
 .v-chg h3{margin:0;padding-top:calc(48*var(--u))}
 .v-chg li{min-height:0}
+/* 12-10 사이트 PDF 보기 안에 넣을 때(?embed): 머리 없음, 장 사이 16px, 장마다 희미한 테두리 선 */
+html.is-embed,html.is-embed body.dk{background:transparent}
+html.is-embed .dk-bar{display:none}
+html.is-embed .dk-slides{max-width:none;margin:0;padding:0;gap:16px}
+html.is-embed .sl{border-radius:10px}
+html.is-embed .sl::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(128,128,128,.32);pointer-events:none;z-index:50}
+@media (max-width:720px){html.is-embed .dk-slides{gap:10px}html.is-embed .sl{border-radius:6px}}
