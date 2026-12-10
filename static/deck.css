@@ -3232,3 +3232,16 @@ em.xl{display:block;margin-top:calc(6*var(--u));font-style:normal;font-size:calc
 .oc-o .oc-lk{margin-top:calc(32*var(--u))}
 .oc-m{position:absolute!important;left:0;right:0;bottom:0;top:auto!important;margin-top:0}
 .oc-o .oc-lk a.oc-bt{height:calc(54*var(--u));padding:0 calc(22*var(--u)) 0 calc(26*var(--u))}.oc-o .oc-lk a.oc-bt b{font-size:calc(18*var(--u))}.oc-o .oc-lk a.oc-bt svg{width:calc(18*var(--u));height:calc(18*var(--u))}
+/* 12-10 성과: 전→후 카드 4열 */
+.v-chg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:calc(20*var(--u));width:100%}
+.v-chg li{display:flex;flex-direction:column;padding:calc(40*var(--u)) calc(36*var(--u)) calc(44*var(--u));border-radius:calc(24*var(--u));background:rgba(255,255,255,.06);min-height:calc(440*var(--u))}
+.v-chg em{font-style:normal;font-size:calc(18*var(--u));font-weight:700;color:var(--ac-t);letter-spacing:.02em}
+.v-chg-ft{margin:calc(56*var(--u)) 0 0;display:flex;flex-direction:column;align-items:flex-start;gap:calc(6*var(--u));line-height:1.2}
+.v-chg-ft span{font-size:calc(26*var(--u));font-weight:500;color:rgba(255,255,255,.45);text-decoration:line-through;text-decoration-thickness:calc(1.5*var(--u))}
+.v-chg-ft i{font-style:normal;font-size:calc(24*var(--u));color:rgba(255,255,255,.35);line-height:1}
+.v-chg-ft b{font-size:calc(46*var(--u));font-weight:700;color:var(--ac);letter-spacing:-.02em}
+.v-chg h3{margin:auto 0 0;padding-top:calc(40*var(--u));font-size:calc(24*var(--u));font-weight:700;line-height:1.4;color:#fff}
+.v-chg li>p:last-child{margin:calc(12*var(--u)) 0 0;font-size:calc(19*var(--u));line-height:1.6;color:rgba(255,255,255,.62)}
+.v-chg-ft span{text-decoration:none}
+.v-chg h3{margin:0;padding-top:calc(48*var(--u))}
+.v-chg li{min-height:0}
