@@ -1525,3 +1525,23 @@ html[data-theme=light] body.is-pdf{--bg:#eceef1;background:var(--bg)}
 .item-link.is-cur-on .item-cur{opacity:1;transform:translate3d(var(--cx),var(--cy),0) scale(1)}
 @media (hover:none),(prefers-reduced-motion:reduce){.item-cur{display:none}}
 .is-index .visual-desc .pv-all{margin-top:20px}
+/* 12-10 블로그 태그 = (UI/UX) (AX) (BX) 글자만 */
+.bl-tags span,.bm-tags span,.bp-tags span{background:none!important;padding:0!important;border:0!important;border-radius:0!important;color:var(--b-sub,#6b7684)!important;font-weight:500}
+.bl-tags,.bm-tags,.bp-tags{gap:10px}
+/* 12-10 글 안 사이트 바로가기 · 장표 */
+.bp-cta{margin:0 0 40px}
+.bp-cta.is-end{margin:56px 0 0}
+.bp-cta a{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;background:#191f28;color:#fff;font-size:16px;font-weight:600;text-decoration:none}
+.bp-cta a:hover{opacity:.85}
+.bp-cta a:focus-visible{outline:2px solid #191f28;outline-offset:3px}
+.bp-deck{margin:72px 0 0}
+.bp-deck-hd{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.bp-deck-hd h2{margin:0;font-size:24px;font-weight:700}
+.bp-deck-dl{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(0,0,0,.18);color:inherit;font-size:15px;font-weight:600;text-decoration:none}
+.bp-deck-dl:hover{background:rgba(0,0,0,.04)}
+.bp-deck-f{display:block;width:100%;height:56vw;border:0;background:transparent}
+.bp-deck{width:min(1200px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%)}
+.bp-deck-dl{border-color:color-mix(in srgb,currentColor 35%,transparent)}
+.bp-deck-dl:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
+html[data-theme=dark] .bp-cta a{background:#fff;color:#111}
+html[data-theme=dark] .bp-cta a:focus-visible{outline-color:#fff}
