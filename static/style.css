@@ -1508,3 +1508,8 @@ html[data-theme=light] body.is-pdf{--bg:#eceef1;background:var(--bg)}
 .is-index .item-line{margin-top:14px}
 .is-index .item-line{font-size:18px;line-height:1.6;opacity:.75}
 @media (max-width:720px){.is-index .item-line{font-size:15px}.is-index .item-line br{display:none}}
+/* 12-10 홈 카드: 제목 -3px, 제목↔소개 간격 축소, 썸네일 라운드 */
+.is-index .item-title{font-size:clamp(23px,3vw,37px)}
+.is-index .item-line{margin-top:6px}
+.is-index .item-img{border-radius:16px;overflow:hidden}
+@media (max-width:720px){.is-index .item-img{border-radius:10px}}
