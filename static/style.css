@@ -1498,3 +1498,6 @@ html[data-theme=dark] .bp-ig{--vz-card:#1b1e23;--vz-soft:#15171b;--r-line:rgba(2
 .bs-cell.is-phone.is-vid .vz-vid{border-radius:20px}
 .bs-cell.is-phone.is-vid video{aspect-ratio:9/19.5}
 @media (max-width:720px){.bs-cell.is-vid .vz-vid{border-radius:10px}.bs-cell.is-phone.is-vid .vz-vid{border-radius:14px}}
+/* 12-10 PDF 보기: 회색 바탕 위에 장을 올려 장 경계가 보이게 */
+body.is-pdf{--bg:#1c1d20;background:var(--bg)}
+html[data-theme=light] body.is-pdf{--bg:#eceef1;background:var(--bg)}

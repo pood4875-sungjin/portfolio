@@ -3252,3 +3252,4 @@ html.is-embed .dk-slides{max-width:none;margin:0;padding:0;gap:16px}
 html.is-embed .sl{border-radius:10px}
 html.is-embed .sl::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(128,128,128,.32);pointer-events:none;z-index:50}
 @media (max-width:720px){html.is-embed .dk-slides{gap:10px}html.is-embed .sl{border-radius:6px}}
+html.is-embed .dk-say{display:none}
