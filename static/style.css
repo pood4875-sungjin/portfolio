@@ -1513,3 +1513,6 @@ html[data-theme=light] body.is-pdf{--bg:#eceef1;background:var(--bg)}
 .is-index .item-line{margin-top:6px}
 .is-index .item-img{border-radius:16px;overflow:hidden}
 @media (max-width:720px){.is-index .item-img{border-radius:10px}}
+/* 12-10 머리는 겹쳐 보이지 않게 바로 바꿔 끼움(교차 페이드 없음) */
+::view-transition-old(site-hd){display:none}
+::view-transition-new(site-hd){animation:none}
