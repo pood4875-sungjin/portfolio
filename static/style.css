@@ -1473,3 +1473,21 @@ html[data-theme=dark] .bp-ig{--vz-card:#1b1e23;--vz-soft:#15171b;--r-line:rgba(2
 /* 12-10 블로그 그림 = 녹화 영상 */
 .bs-cell.is-vid .vz-vid{display:block;width:100%}
 .bs-cell.is-vid video{display:block;width:100%;height:auto}
+/* 12-10 PDF 보기: 더 넓게, 테두리 줄 없음, 장표 속 영상 재생 */
+.pv{max-width:1680px}
+.pv-pages li{container-type:inline-size;border-radius:10px;overflow:hidden}
+.pv-pages img{box-shadow:none;border-radius:0}
+.pv-v{position:absolute;display:block;background:#000}
+/* 12-10 전체 PDF 버튼: 소개 글 바로 아래 왼쪽 정렬 */
+.is-index .visual-desc .pv-all{margin:40px 0 0;display:flex;justify-content:flex-start}
+/* 12-10 페이지 전환 모션: 같은 창에서 이동할 때마다 (View Transitions, 지원 안 하면 그냥 이동) */
+@view-transition{navigation:auto}
+.hd{view-transition-name:site-hd}
+::view-transition-old(root){animation:vt-out .32s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:vt-in .6s cubic-bezier(.16,1,.3,1) both}
+::view-transition-group(site-hd){animation:none}
+@keyframes vt-out{to{opacity:0;transform:translateY(-16px) scale(.99)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(48px)}}
+/* 지원 안 하는 브라우저: 들어올 때만 살짝 */
+@supports not (view-transition-name:a){body{animation:vt-in .6s cubic-bezier(.16,1,.3,1) both}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}body{animation:none!important}}

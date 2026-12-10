@@ -405,7 +405,7 @@ document.querySelectorAll('.ab-tenure[data-since]').forEach(el => {
 
 // ---- 영상: 화면에 보일 때만 재생 ----
 (() => {
-  const vids = [...document.querySelectorAll('.vz-vid video')];
+  const vids = [...document.querySelectorAll('.vz-vid video, .pv-v')];
   if (!vids.length) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!('IntersectionObserver' in window)) { vids.forEach(v => { v.preload = 'metadata'; v.controls = true; }); return; }
