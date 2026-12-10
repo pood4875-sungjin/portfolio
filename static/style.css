@@ -1503,3 +1503,6 @@ body.is-pdf{--bg:#1c1d20;background:var(--bg)}
 html[data-theme=light] body.is-pdf{--bg:#eceef1;background:var(--bg)}
 /* 12-10 PDF 보기 최대 폭 1680→1428px */
 .pv{max-width:1428px}
+/* 12-10 홈 카드 제목 = 상세(PDF 보기) 제목과 같은 크기·굵기, 회사/유형 줄 삭제 */
+.is-index .item-title{font-size:clamp(26px,3.2vw,40px);font-weight:600;line-height:1.25;letter-spacing:-.02em}
+.is-index .item-line{margin-top:14px}
