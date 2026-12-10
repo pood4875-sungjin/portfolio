@@ -1516,3 +1516,7 @@ html[data-theme=light] body.is-pdf{--bg:#eceef1;background:var(--bg)}
 /* 12-10 머리는 겹쳐 보이지 않게 바로 바꿔 끼움(교차 페이드 없음) */
 ::view-transition-old(site-hd){display:none}
 ::view-transition-new(site-hd){animation:none}
+/* 12-10 홈 워크 리스트 3열 */
+@media (min-width:901px){.is-index .board-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 20px}}
+@media (min-width:901px){.is-index .item-title{font-size:clamp(22px,2vw,29px)}.is-index .item-line{font-size:16px}}
+@media (min-width:901px){.is-index .item-title{font-size:clamp(20px,1.7vw,24px)}}
