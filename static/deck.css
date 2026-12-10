@@ -2523,7 +2523,7 @@ body.kk .sl .dk-h .dk-tag{position:static;margin-bottom:calc(10*var(--u))}
 .pf-wk.is-4 h1{top:calc(150*var(--u))!important;left:calc(120*var(--u));right:auto;text-align:left;font-size:calc(72*var(--u));line-height:1}
 .pf-wk.is-4 .pf-grid{left:calc(120*var(--u))!important;width:calc(1680*var(--u))!important;top:calc(290*var(--u))!important;gap:calc(40*var(--u))!important}
 .pf-grid figure.is-v2{width:calc(390*var(--u));gap:calc(28*var(--u))}
-.pf-grid figure.is-v2>div{height:calc(292*var(--u));border-radius:0;background:#eee}
+.pf-grid figure.is-v2>div{height:calc(292*var(--u));border-radius:calc(14*var(--u));background:#eee}
 .pf-grid figure.is-v2 figcaption{gap:0}
 .pf-grid figure.is-v2 em{font-style:normal;font-family:"GmarketSans",sans-serif;font-size:calc(20*var(--u));font-weight:500;color:#0f9d4c;margin-bottom:calc(12*var(--u))}
 .pf-grid figure.is-v2 b{font-size:calc(26*var(--u))!important;line-height:1.35!important;font-weight:700!important;letter-spacing:-.03em;color:#111!important;white-space:normal!important;word-break:keep-all;min-height:calc(70*var(--u))}
@@ -3254,3 +3254,5 @@ html.is-embed .sl::after{content:"";position:absolute;inset:0;border-radius:inhe
 @media (max-width:720px){html.is-embed .dk-slides{gap:10px}html.is-embed .sl{border-radius:6px}}
 html.is-embed .dk-say{display:none}
 html.is-embed .oc-lk{display:none}
+/* 12-10 문장 끝 줄바꿈 뒤 살짝 띄움 */
+br.sbr{display:block;content:"";margin-top:.35em}
