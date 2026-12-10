@@ -3226,3 +3226,9 @@ em.xl{display:block;margin-top:calc(6*var(--u));font-style:normal;font-size:calc
 .oc-m dl{padding-top:calc(24*var(--u));padding-bottom:calc(22*var(--u));gap:calc(14*var(--u))}
 .oc-m dl div{font-size:calc(19*var(--u));grid-template-columns:calc(128*var(--u)) 1fr}
 .oc-o>p{font-size:calc(19*var(--u))!important}
+/* 12-10 CJ: 제목 → 개요·버튼(크게) → 정보 칸은 맨 아래 */
+.oc-o{position:static!important;width:auto!important;max-width:calc(680*var(--u));margin-top:calc(40*var(--u))}
+.oc-o>p{font-size:calc(24*var(--u))!important;line-height:1.6!important;font-weight:500;color:#222}
+.oc-o .oc-lk{margin-top:calc(32*var(--u))}
+.oc-m{position:absolute!important;left:0;right:0;bottom:0;top:auto!important;margin-top:0}
+.oc-o .oc-lk a.oc-bt{height:calc(54*var(--u));padding:0 calc(22*var(--u)) 0 calc(26*var(--u))}.oc-o .oc-lk a.oc-bt b{font-size:calc(18*var(--u))}.oc-o .oc-lk a.oc-bt svg{width:calc(18*var(--u));height:calc(18*var(--u))}
