@@ -1520,3 +1520,8 @@ html[data-theme=light] body.is-pdf{--bg:#eceef1;background:var(--bg)}
 @media (min-width:901px){.is-index .board-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 20px}}
 @media (min-width:901px){.is-index .item-title{font-size:clamp(22px,2vw,29px)}.is-index .item-line{font-size:16px}}
 @media (min-width:901px){.is-index .item-title{font-size:clamp(20px,1.7vw,24px)}}
+/* 12-10 썸네일 호버: 커서를 따라오는 화살표 원 */
+.item-cur{position:absolute;left:0;top:0;z-index:3;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;pointer-events:none;opacity:0;transform:translate3d(var(--cx,50%),var(--cy,50%),0) scale(.4);transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1);will-change:transform;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.item-link.is-cur-on .item-cur{opacity:1;transform:translate3d(var(--cx),var(--cy),0) scale(1)}
+@media (hover:none),(prefers-reduced-motion:reduce){.item-cur{display:none}}
+.is-index .visual-desc .pv-all{margin-top:20px}

@@ -464,3 +464,22 @@ document.querySelectorAll('.ab-tenure[data-since]').forEach(el => {
   };
   addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
 })();
+
+// ---- 12-10 썸네일 호버: 커서를 따라오는 화살표 원 (살짝 늦게 따라옴) ----
+(() => {
+  if (!matchMedia('(hover:hover)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.item-link').forEach(a => {
+    const box = a.querySelector('.item-img'), cur = a.querySelector('.item-cur');
+    if (!box || !cur) return;
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0, on = false;
+    const tick = () => {
+      x += (tx - x) * .18; y += (ty - y) * .18;
+      cur.style.setProperty('--cx', x + 'px'); cur.style.setProperty('--cy', y + 'px');
+      raf = (on || Math.abs(tx - x) + Math.abs(ty - y) > .5) ? requestAnimationFrame(tick) : 0;
+    };
+    const pos = ev => { const r = box.getBoundingClientRect(); tx = ev.clientX - r.left; ty = ev.clientY - r.top; };
+    box.addEventListener('pointerenter', ev => { pos(ev); x = tx; y = ty; on = true; a.classList.add('is-cur-on'); if (!raf) raf = requestAnimationFrame(tick); });
+    box.addEventListener('pointermove', ev => { pos(ev); if (!raf) raf = requestAnimationFrame(tick); });
+    box.addEventListener('pointerleave', () => { on = false; a.classList.remove('is-cur-on'); });
+  });
+})();
