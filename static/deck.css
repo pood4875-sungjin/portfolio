@@ -3220,3 +3220,9 @@ em.xl{display:block;margin-top:calc(6*var(--u));font-style:normal;font-size:calc
 /* 12-10 CJ: 제목 = 역량 한 줄 + 프로젝트 한 줄, 작게(제품명 부제는 머리글에만) */
 .oc-t{font-size:calc(68*var(--u));line-height:1.2}
 .oc-pd{display:none}
+/* 12-10 CJ: 제목 행간 넓게, 정보 칸과 간격 줄이고 정보 글자 키움 */
+.oc-t{line-height:1.32}
+.oc-m{margin-top:calc(44*var(--u))}
+.oc-m dl{padding-top:calc(24*var(--u));padding-bottom:calc(22*var(--u));gap:calc(14*var(--u))}
+.oc-m dl div{font-size:calc(19*var(--u));grid-template-columns:calc(128*var(--u)) 1fr}
+.oc-o>p{font-size:calc(19*var(--u))!important}
