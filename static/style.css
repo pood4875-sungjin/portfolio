@@ -1492,3 +1492,9 @@ html[data-theme=dark] .bp-ig{--vz-card:#1b1e23;--vz-soft:#15171b;--r-line:rgba(2
 @supports not (view-transition-name:a){body{animation:vt-in .6s cubic-bezier(.16,1,.3,1) both}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}body{animation:none!important}}
 .pv-frame{display:block;width:100%;height:56.25vw;border:0;background:transparent;color-scheme:normal}
+/* 12-10 블로그 영상 칸 = 그림 칸과 같은 틀(16:10 고정 해제, 둥근 모서리·그림자, 폰은 9:19.5) */
+.bs-cell.is-vid .vz-vid{aspect-ratio:auto;background:none;border-radius:14px;box-shadow:0 2px 6px rgba(0,0,0,.08),0 14px 36px rgba(0,0,0,.14)}
+.bs-cell.is-vid video{height:auto;object-fit:cover;object-position:top}
+.bs-cell.is-phone.is-vid .vz-vid{border-radius:20px}
+.bs-cell.is-phone.is-vid video{aspect-ratio:9/19.5}
+@media (max-width:720px){.bs-cell.is-vid .vz-vid{border-radius:10px}.bs-cell.is-phone.is-vid .vz-vid{border-radius:14px}}
