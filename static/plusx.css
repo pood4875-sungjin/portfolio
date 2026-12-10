@@ -1,0 +1,277 @@
+/* 상세 페이지 = 플러스엑스 무신사 2.0 케이스 구성 + 디파이 모듈 (11-25 밤)
+   근거: ~/career-2026/portfolio/research-1125/detail-replica-spec.md (DOM 실측)
+   - 배경 #101010 한 색, 글 #FFF / 보조 #8A8A8A, 빈 이미지 칸·타일 #1A1A1A (디파이)
+   - 단위: 플러스엑스처럼 화면 폭 비례. 1440에서 --u = 7.488px (html font-size .52vw), 최소 1280 기준
+   - 글 15/22·400, 국문 제목 34/46·500, 영문 섹션 60/60·600, 장 제목 120/118·500
+   - 섹션 위아래 105, 바깥 여백 48, 이미지 사이 18, 모서리 9 (커버 12)
+   - 포인트 색은 페이지마다 하나(--px-pt: 메인 카드 썸네일 배경 톤)로 결과 띠에만 */
+
+.is-px{--u:max(.52vw,6.656px);--mx-bg:#101010;--mx-tile:#1a1a1a;--mx-sub:#8a8a8a;--mx-line:rgba(255,255,255,.12);
+  background:var(--mx-bg)!important;color:#fff}
+.is-px .rb.mx{--rb-w:calc(100% - var(--u) * 12.8);padding:0;background:var(--mx-bg);color:#fff;
+  /* 안쪽 블록(인포그래픽·데모)도 다크 값으로 */
+  --r-fg:#f2f2f2;--r-sub:#a3a7ae;--r-mute:#7d828a;--r-line:rgba(255,255,255,.12);--r-bg:#101010;
+  --vz-soft:var(--mx-tile);--vz-card:#232427;--vz-base:#101010;--vz-stage-mix:18%;
+  --vz-shadow:0 30px 70px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08);--point:var(--px-ink)}
+.is-px .rb.mx>*{width:var(--rb-w);max-width:none;margin-left:auto;margin-right:auto}
+.mx .vz-pc,.mx .vz-pcs,.mx .vz-laptop,.mx .vz-pieces,.mx .vz-p3{--pc-bg:var(--mx-tile)!important}
+.mx .bt-stage{background:var(--mx-tile)}
+.mx .vz-cap{color:var(--mx-sub);font-size:max(13px,calc(var(--u) * 1.75))}
+.mx .pc-label{color:rgba(255,255,255,.4)}
+.mx .pc-grid b,.mx .p3-lab{color:#fff}
+.mx .pc-grid span{color:var(--mx-sub)}
+.mx .pc-pop{color:#191f28}
+
+/* 글자 체계 */
+.mx-t{margin:0;font-size:calc(var(--u) * 4.5);line-height:1.35;font-weight:500;letter-spacing:-.02em;word-break:keep-all}
+.mx-l{margin:0;font-size:calc(var(--u) * 8);line-height:1;font-weight:600;letter-spacing:-.03em}
+.mx-xl{margin:0;font-size:calc(var(--u) * 16);line-height:.98;font-weight:500;letter-spacing:-.045em}
+.mx-p{margin:calc(var(--u) * 3) 0 0;font-size:max(15px,calc(var(--u) * 2));line-height:1.6;color:#d8d8d8;word-break:keep-all}
+.mx-note{margin:calc(var(--u) * 2) 0 0;font-size:max(13px,calc(var(--u) * 1.75));color:var(--mx-sub)}
+
+/* D0 머리 */
+.mx-head{padding-top:calc(var(--u) * 20)}
+.mx-top{display:flex;justify-content:space-between;gap:24px;font-size:max(14px,calc(var(--u) * 2))}
+.mx-kicker,.mx-copy{margin:0;color:var(--mx-sub)}
+.mx-kicker{color:#fff}
+.mx-word{margin:calc(var(--u) * 3) 0 calc(var(--u) * 8);font-size:calc(var(--u) * 13.5);line-height:.98;font-weight:600;letter-spacing:-.045em}
+
+/* D1 커버: 1,392 × 928 (3:2) 모서리 12, 확대에서 제자리 */
+.mx-cover .vz{margin:0}
+.mx-cover .pc-stage,.mx-cover .vz-stage,.mx-cover .wl-stage{border-radius:calc(var(--u) * 1.6);min-height:calc((100vw - var(--u) * 12.8) * .6667);display:flex;align-items:center;justify-content:center;padding-top:calc(var(--u) * 10);padding-bottom:calc(var(--u) * 10)}
+.mx-cover .lp-stage{align-items:flex-end}
+.mx-cover .pc-label{display:none}
+.mx-cover .vz-cap{margin-top:calc(var(--u) * 2)}
+.js .mx-cover .vz{transform:scale(1.06);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.js .mx-cover .vz.in{transform:none}
+
+/* D2 개요 (디파이 wdOverview 2단) */
+.mx-ov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--u) * 16);padding:calc(var(--u) * 14) 0}
+.mx-facts{margin:0;display:grid;gap:calc(var(--u) * 3.2)}
+.mx-facts div{display:grid;grid-template-columns:calc(var(--u) * 15.6) minmax(0,1fr);gap:16px;align-items:baseline}
+.mx-facts dt{font-size:max(11px,calc(var(--u) * 1.6));letter-spacing:.06em;color:var(--mx-sub)}
+.mx-facts dd{margin:0;font-size:max(14px,calc(var(--u) * 1.9));line-height:1.6;word-break:keep-all}
+
+/* D3 Project Approach (무신사 s02) */
+.mx-appr{position:relative;display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u) * 93.6);gap:calc(var(--u) * 4);padding:calc(var(--u) * 14) 0;min-height:calc(var(--u) * 120)}
+.mx-card{grid-column:2;grid-row:1/3;aspect-ratio:7/8;background:#ececec;color:#111;border-radius:calc(var(--u) * 1.2);padding:calc(var(--u) * 6.4) calc(var(--u) * 6.4) calc(var(--u) * 6.4) calc(var(--u) * 14);display:flex;flex-direction:column;justify-content:flex-end;gap:calc(var(--u) * 5)}
+.mx-ap span{display:block;font-size:max(12px,calc(var(--u) * 1.6));color:#777}
+.mx-ap b{display:block;margin:6px 0 10px;font-size:calc(var(--u) * 3.6);font-weight:600;letter-spacing:-.02em}
+.mx-ap p{margin:0;font-size:max(14px,calc(var(--u) * 1.9));line-height:1.65;color:#333;word-break:keep-all}
+.mx-slot.mx-appr-slot{position:absolute;width:calc(var(--u) * 50);left:calc(100% - var(--u) * 93.6 - var(--u) * 42);bottom:calc(var(--u) * 6)}
+
+/* 빈 이미지 칸 */
+.mx-slot{display:block;width:100%;border-radius:calc(var(--u) * 1.2);background:var(--mx-tile)}
+
+/* D6~D8 Process (무신사 s05 UI Concept) */
+.mx-step{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--u) * 56.8);gap:calc(var(--u) * 8);align-items:start;padding:calc(var(--u) * 14) 0 calc(var(--u) * 6)}
+.mx-step.is-flip{grid-template-columns:calc(var(--u) * 56.8) minmax(0,1fr)}
+.mx-step.is-flip .mx-step-slot{grid-column:1;grid-row:1}
+.mx-step-txt{max-width:calc(var(--u) * 80);padding-left:calc(var(--u) * 3.6)}
+.mx-step-txt .mx-t{margin-top:calc(var(--u) * 4)}
+.mx-step-slot{margin-top:calc(var(--u) * 10)}
+.mx-prin{list-style:none;margin:calc(var(--u) * 5) 0 0;padding:0;display:grid;gap:calc(var(--u) * 3.2)}
+.mx-prin b{display:block;font-size:calc(var(--u) * 3);font-weight:500;letter-spacing:-.02em}
+.mx-prin span{display:block;margin-top:6px;font-size:max(14px,calc(var(--u) * 1.9));line-height:1.6;color:var(--mx-sub);word-break:keep-all}
+.mx-flow{list-style:none;margin:calc(var(--u) * 4) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.mx-flow li{padding:8px 14px;border-radius:999px;border:1px solid var(--mx-line);font-size:max(13px,calc(var(--u) * 1.75));color:#ddd}
+.mx-flow li+li::before{content:"→";margin-right:8px;color:var(--mx-sub)}
+
+/* 화면 묶음: 이미지 사이 18 */
+.mx-media .vz,.mx-media .vz-ig{margin-top:calc(var(--u) * 2.4)}
+.mx-media .pc-stage,.mx-media .vz-stage,.mx-media .vz-ig,.mx-media .wl-stage,.mx-media .bt-stage{border-radius:calc(var(--u) * 1.2)}
+.mx-media .vz-ig{padding:calc(var(--u) * 7)}
+
+/* D12 결과 띠 (포인트 색 한 가지) */
+.is-px .rb.mx>.mx-band{width:100%;margin-top:calc(var(--u) * 14);background:var(--px-pt);color:var(--px-on)}
+.mx-band-in{width:calc(100% - var(--u) * 12.8);margin:0 auto;padding:calc(var(--u) * 14) 0}
+.mx-res{list-style:none;margin:calc(var(--u) * 8) 0 0;padding:0}
+.mx-res li{display:grid;grid-template-columns:calc(var(--u) * 12) minmax(0,1fr);gap:24px;padding:calc(var(--u) * 3.2) 0;border-top:1px solid color-mix(in srgb,var(--px-on) 22%,transparent)}
+.mx-res span{font-size:max(13px,calc(var(--u) * 1.75));opacity:.6}
+.mx-res p{margin:0;max-width:calc(var(--u) * 120);font-size:calc(var(--u) * 4);line-height:1.4;font-weight:500;letter-spacing:-.02em;word-break:keep-all}
+.mx-stats{list-style:none;margin:calc(var(--u) * 8) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.mx-stats li{border-top:1px solid color-mix(in srgb,var(--px-on) 45%,transparent);padding-top:16px}
+.mx-stats b{display:block;font-size:calc(var(--u) * 12);line-height:1;font-weight:500;letter-spacing:-.05em}
+.mx-stats span{display:block;margin-top:12px;font-size:max(15px,calc(var(--u) * 2));font-weight:700}
+.mx-stats em{display:block;margin-top:4px;font-style:normal;font-size:max(13px,calc(var(--u) * 1.75));opacity:.7}
+
+/* D13 크레딧 (무신사 s17) */
+.mx-credits{padding:calc(var(--u) * 14) 0}
+.mx-strip{display:grid;grid-template-columns:200fr 266fr 267fr 266fr 200fr;gap:calc(var(--u) * 2.4);align-items:end}
+.mx-strip .vzc{border-radius:calc(var(--u) * 1.2);background:var(--mx-tile)}
+.mx-cred-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:calc(var(--u) * 8);margin-top:calc(var(--u) * 8)}
+.mx-cred-t{margin:0;font-size:calc(var(--u) * 5.2);line-height:1.1;font-weight:600;color:#ebebeb;letter-spacing:-.02em}
+.mx-cred-cols{margin:0;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:calc(var(--u) * 4)}
+.mx-cred-cols dt{font-size:max(14px,calc(var(--u) * 2));font-weight:600;margin-bottom:10px}
+.mx-cred-cols dd{margin:0;font-size:max(13px,calc(var(--u) * 1.85));line-height:1.65;color:var(--mx-sub);word-break:keep-all}
+
+/* D14 다음 프로젝트 (디파이 wdNext) */
+.mx-next{border-top:1px solid var(--mx-line)}
+.mx-next a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:calc(var(--u) * 14) 0 calc(var(--u) * 16);color:#fff;text-decoration:none;text-align:center}
+.mx-next-im{width:min(640px,80%);border-radius:calc(var(--u) * 1.1);margin-bottom:calc(var(--u) * 3)}
+.mx-next span{font-size:12px;letter-spacing:.12em;color:var(--mx-sub)}
+.mx-next b{font-size:calc(var(--u) * 4.5);font-weight:500;letter-spacing:-.02em}
+.mx-next i{font-style:normal;font-size:max(14px,calc(var(--u) * 2));color:var(--mx-sub);transition:transform .3s}
+.mx-next a:hover i{transform:translateX(8px);color:#fff}
+.mx-next .vzc img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mx-next a:hover .vzc img{transform:scale(1.04)}
+
+/* 등장: 글 = 페이드, 이미지 = 100px 올라오기 (무신사 .fadein / .fadein-up) */
+.js .mx .mx-media,.js .mx .mx-slot{opacity:0;transform:translateY(60px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .mx .mx-media.mx-in,.js .mx .mx-slot.mx-in{opacity:1;transform:none}
+
+@media (max-width:760px){
+  .is-px{--u:7px}
+  .is-px .rb.mx{--rb-w:calc(100% - 32px)}
+  .mx-word{font-size:44px}
+  .mx-xl{font-size:56px}
+  .mx-l{font-size:36px}
+  .mx-t{font-size:22px}
+  .mx-ov,.mx-appr,.mx-step,.mx-step.is-flip,.mx-cred-b{grid-template-columns:1fr;gap:28px}
+  .mx-card{grid-column:auto;grid-row:auto;aspect-ratio:auto}
+  .mx-slot.mx-appr-slot{position:static;width:60%}
+  .mx-step.is-flip .mx-step-slot{grid-column:auto;grid-row:auto}
+  .mx-slot.mx-step-slot{width:70%;margin-top:0}
+  .mx-cred-cols{grid-template-columns:1fr 1fr}
+  .mx-res li{grid-template-columns:40px 1fr}
+  .mx-res p{font-size:19px}
+  .mx-stats b{font-size:48px}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .mx .mx-media,.js .mx .mx-slot,.js .mx-cover .vz{opacity:1;transform:none;transition:none}
+}
+
+/* ===== 4장 구성: Background · Approach · Process · Result (11-25 밤) =====
+   장마다 같은 형식: 위 가는 선 → 번호 · 큰 영문(무신사 장 제목 120/500) · 한글 이름 → 라벨|본문 2단 줄 → 화면 */
+.ch{padding:calc(var(--u) * 16) 0 calc(var(--u) * 4)}
+.ch-head{display:grid;grid-template-columns:calc(var(--u) * 20) minmax(0,1fr) auto;align-items:end;gap:calc(var(--u) * 3);padding-top:calc(var(--u) * 3);border-top:1px solid var(--mx-line)}
+.ch-no{align-self:start;font-size:max(14px,calc(var(--u) * 2.4));font-weight:600;color:var(--px-pt);font-variant-numeric:tabular-nums}
+.ch-en{margin:0;font-size:calc(var(--u) * 16);line-height:.95;font-weight:600;letter-spacing:-.045em}
+.ch-ko{font-size:max(15px,calc(var(--u) * 2.4));font-weight:600;color:var(--mx-sub);padding-bottom:calc(var(--u) * 1.6)}
+.ch-row{display:grid;grid-template-columns:calc(var(--u) * 20) minmax(0,1fr);gap:calc(var(--u) * 3);margin-top:calc(var(--u) * 8)}
+.ch-head+.ch-row{margin-top:calc(var(--u) * 10)}
+.ch-lab{margin:0;font-size:max(13px,calc(var(--u) * 1.9));font-weight:600;color:var(--px-pt);padding-top:.35em}
+.ch-txt{max-width:calc(var(--u) * 110)}
+.ch-h{margin:0 0 calc(var(--u) * 2.4);font-size:calc(var(--u) * 4.5);line-height:1.35;font-weight:500;letter-spacing:-.02em;word-break:keep-all}
+.ch-p{margin:0;font-size:max(15px,calc(var(--u) * 2.2));line-height:1.75;color:#d8d8d8;word-break:keep-all}
+.ch-row+.mx-media,.ch-band+.mx-media{margin-top:calc(var(--u) * 6)}
+.mx-media+.ch-row{margin-top:calc(var(--u) * 12)}
+.ch-band{margin-top:calc(var(--u) * 8);padding:calc(var(--u) * 8) calc(var(--u) * 8) calc(var(--u) * 6);border-radius:calc(var(--u) * 1.6);background:var(--px-pt);color:var(--px-on)}
+.ch-band .mx-res{margin-top:0}
+.ch-band .mx-res p{font-size:calc(var(--u) * 3.4)}
+/* 단계 표시: 아래 가운데 고정, 지금 장에 불 */
+.ch-nav{position:fixed;left:50%;bottom:22px;z-index:40;display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(28,29,32,.82);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.08);transform:translate(-50%,140%);opacity:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s;width:auto!important}
+.ch-nav.is-on{transform:translate(-50%,0);opacity:1}
+.ch-nav a{display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;color:#9a9ea6;text-decoration:none;transition:background .25s,color .25s}
+.ch-nav a b{font-size:11px;font-weight:700;opacity:.7;font-variant-numeric:tabular-nums}
+.ch-nav a.is-cur{background:#fff;color:#111}
+@media (max-width:760px){
+  .ch-head{grid-template-columns:auto minmax(0,1fr);row-gap:6px}
+  .ch-en{font-size:52px;grid-column:1/-1;order:2}
+  .ch-ko{order:1;padding:0}
+  .ch-row{grid-template-columns:1fr;gap:8px}
+  .ch-h{font-size:21px}
+  .ch-band{padding:24px}
+  .ch-band .mx-res p{font-size:18px}
+  .ch-nav a{padding:7px 10px}
+}
+
+/* ---- 상세 보강(12-07): 포폴 레퍼런스 분석 반영 ----
+   요약 카드 = 14번 4쪽(As-is 회색 → To-be 굵게, 벤토 카드), 방향 전환 = 08번 10쪽(AS IS 회색 칸 → TO BE 포인트 칸),
+   측정 근거 = 10번 13쪽(숫자 아래 회색 해석 한 줄), 직접 보기 = 03번 VIEW THIS SITE 알약, n/4 = 10번 쪽 카운터 */
+.mx-goal{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:calc(var(--u) * 2.4);margin:0 0 calc(var(--u) * 14)}
+.mx-goal.is-one{grid-template-columns:minmax(0,1fr)}
+.mg-card{border-radius:calc(var(--u) * 2.4);padding:calc(var(--u) * 6) calc(var(--u) * 6.4);background:var(--mx-tile)}
+.mg-eye{margin:0 0 calc(var(--u) * 4);font-size:max(12px,calc(var(--u) * 1.7));font-weight:600;letter-spacing:.02em;color:var(--mx-sub)}
+.mg-ab{background:color-mix(in srgb,var(--px-pt) 16%,var(--mx-tile))}
+.mg-chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:max(12px,calc(var(--u) * 1.6));font-weight:700;background:rgba(255,255,255,.1);color:#bdbdbd}
+.mg-chip.is-to{background:#fff;color:#111}
+.mg-as p,.mg-to p{margin:calc(var(--u) * 1.6) 0 0;font-size:max(18px,calc(var(--u) * 3.1));line-height:1.45;letter-spacing:-.02em;word-break:keep-all}
+.mg-as p{color:#8f8f8f;font-weight:400}
+.mg-to{margin-top:calc(var(--u) * 5)}
+.mg-to p{font-weight:500;color:#e9e9e9}
+.mg-to strong{font-weight:700;color:#fff;box-shadow:inset 0 -.42em 0 color-mix(in srgb,var(--px-pt) 55%,transparent)}
+.mg-dec ol{list-style:none;margin:0;padding:0;display:grid;gap:calc(var(--u) * 3.6)}
+.mg-dec li{display:grid;grid-template-columns:calc(var(--u) * 5) minmax(0,1fr);column-gap:calc(var(--u) * 1.6);row-gap:4px}
+.mg-dec i{grid-row:span 2;font-style:normal;font-size:max(12px,calc(var(--u) * 1.7));font-weight:700;color:var(--px-ink);padding-top:.3em;font-variant-numeric:tabular-nums}
+.mg-dec .mx-goal i{color:var(--px-pt)}
+.mg-dec b{font-size:max(16px,calc(var(--u) * 2.5));font-weight:600;letter-spacing:-.02em}
+.mg-dec span{font-size:max(13px,calc(var(--u) * 1.8));line-height:1.6;color:var(--mx-sub);word-break:keep-all}
+.mx .mg-dec i{color:color-mix(in srgb,var(--px-pt) 70%,#fff)}
+
+.pv-list{list-style:none;margin:calc(var(--u) * 5) 0 0;padding:0;display:grid;gap:calc(var(--u) * 2.4)}
+.pv-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--u) * 3.2);position:relative}
+.pv-c{position:relative;border-radius:calc(var(--u) * 1.6);padding:calc(var(--u) * 3) calc(var(--u) * 3.2);background:var(--mx-tile)}
+.pv-c em{display:block;margin-bottom:8px;font-style:normal;font-size:max(12px,calc(var(--u) * 1.6));font-weight:700;color:var(--mx-sub)}
+.pv-c p{margin:0;font-size:max(14px,calc(var(--u) * 1.95));line-height:1.6;color:#bdbdbd;word-break:keep-all}
+.pv-c+.pv-c::before{content:"→";position:absolute;left:calc(var(--u) * -2.3);top:50%;transform:translate(-50%,-50%);color:var(--mx-sub);font-size:max(14px,calc(var(--u) * 2))}
+.pv-c.pv-c{}
+.pv-c.pv-c:last-child{background:var(--px-pt);color:var(--px-on)}
+.pv-c.pv-c:last-child em{color:inherit;opacity:.75}
+.pv-c.pv-c:last-child p{color:inherit}
+.pv-c.pv-c:last-child strong{font-weight:700}
+
+.mx-meas{margin-top:calc(var(--u) * 6);padding-top:calc(var(--u) * 4);border-top:1px solid color-mix(in srgb,var(--px-on) 30%,transparent)}
+.mx-meas-t{margin:0 0 calc(var(--u) * 2.4);font-size:max(13px,calc(var(--u) * 1.8));font-weight:700}
+.mx-meas dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u) * 2) calc(var(--u) * 4)}
+.mx-meas dt{font-size:max(13px,calc(var(--u) * 1.75));font-weight:700}
+.mx-meas dd{margin:4px 0 0;font-size:max(13px,calc(var(--u) * 1.75));line-height:1.6;opacity:.78;word-break:keep-all}
+.mx-meas-note{margin:calc(var(--u) * 3) 0 0;font-size:max(13px,calc(var(--u) * 1.75));opacity:.7}
+
+.mx-see{padding:calc(var(--u) * 5) calc(var(--u) * 6);border-radius:calc(var(--u) * 1.6);background:var(--mx-tile)}
+.mx-see h3{margin:0;font-size:max(20px,calc(var(--u) * 3.4));font-weight:500;letter-spacing:-.02em}
+.mx-see p{margin:calc(var(--u) * 1.6) 0 0;max-width:calc(var(--u) * 100);font-size:max(14px,calc(var(--u) * 1.95));line-height:1.6;color:var(--mx-sub);word-break:keep-all}
+.mx-see-l{display:flex;flex-wrap:wrap;gap:10px;margin-top:calc(var(--u) * 3)}
+.mx-pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:#fff;color:#111;font-size:max(13px,calc(var(--u) * 1.8));font-weight:700;text-decoration:none;transition:transform .2s}
+.mx-pill:hover{transform:translateY(-2px)}
+.mx-pill:focus-visible{outline:3px solid var(--px-pt);outline-offset:3px}
+
+.ch-cnt{display:flex;align-items:center;padding:0 12px 0 8px;font-size:12px;color:#7d8189;font-variant-numeric:tabular-nums}
+.ch-cnt b{color:#fff;font-weight:700;margin-right:2px}
+
+@media (max-width:760px){
+  .mx-goal{grid-template-columns:1fr;gap:12px;margin-bottom:56px}
+  .mg-card{padding:24px 22px;border-radius:18px}
+  .mg-as p,.mg-to p{font-size:19px}
+  .pv-list{gap:40px}
+  .pv-row{grid-template-columns:1fr;gap:22px}
+  .pv-c{padding:16px 18px}
+  .pv-c+.pv-c::before{content:"↓";left:50%;top:-11px}
+  .mx-meas dl{grid-template-columns:1fr}
+  .mx-see{padding:22px}
+  .ch-cnt{display:none}
+}
+/* 상세 → 장표 링크 (12-07) */
+.mx-deck{margin-top:28px}
+.mx-deck a{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;background:var(--accent,#3182f6);color:#fff;font-size:15px;font-weight:600;text-decoration:none}
+.mx-deck a:hover{filter:brightness(1.08)}
+.mx-deck a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+
+/* 12-10 라이트 에디토리얼 기본: 흰 바탕·검정 글자·#f2f2f2 칸 (장표 DECK-STYLE 배경 규칙과 같음). 어두운 모드는 밝기 전환으로 */
+html[data-theme=light] .is-px{--mx-bg:#fff;--mx-tile:#f2f2f2;--mx-sub:#6b6b6b;--mx-line:rgba(0,0,0,.1);color:#111}
+html[data-theme=light] .is-px .rb.mx{color:#111;--r-fg:#111;--r-sub:#555b63;--r-mute:#7d828a;--r-line:rgba(0,0,0,.1);--r-bg:#fff;
+  --vz-card:#fff;--vz-base:#fff;--vz-shadow:0 30px 70px -30px rgba(17,17,17,.25),0 0 0 1px rgba(0,0,0,.06)}
+html[data-theme=light] .mx .pc-label{color:rgba(17,17,17,.45)}
+html[data-theme=light] .mx .pc-grid b,html[data-theme=light] .mx .p3-lab,html[data-theme=light] .mx-kicker,
+html[data-theme=light] .mx-next a,html[data-theme=light] .mx-next a:hover i,html[data-theme=light] .mg-to strong,html[data-theme=light] .ch-cnt b{color:#111}
+html[data-theme=light] .mg-chip{background:rgba(0,0,0,.06);color:#555b63}
+html[data-theme=light] .mx-p,html[data-theme=light] .ch-p,html[data-theme=light] .mg-to p{color:#333}
+html[data-theme=light] .mx-flow li,html[data-theme=light] .pv-c p{color:#555b63}
+html[data-theme=light] .mx-cred-t{color:#111}
+html[data-theme=light] .mx-card{background:#f2f2f2}
+html[data-theme=light] .ch-no,html[data-theme=light] .ch-lab,html[data-theme=light] .mg-dec,html[data-theme=light] .mx-goal i{color:var(--px-ink)}
+html[data-theme=light] .mx-deck a{background:#111;color:#fff}
+html[data-theme=light] .mx-deck a:focus-visible{outline-color:#111}
+html[data-theme=light] .mg-as p{color:#5f6368}
+html[data-theme=light] .mg-dec{color:color-mix(in srgb,var(--px-ink) 72%,#000)}
+html[data-theme=light] .mg-dec i,html[data-theme=light] .mx-goal i,html[data-theme=light] .pv-c em{color:color-mix(in srgb,var(--px-ink) 72%,#000)}
+
+/* 12-10 박스 안 목록은 맨 위 선 없음(사용자 지적) */
+.ch-band .mx-res li:first-child{border-top:0;padding-top:0}
+
+/* 12-10 크레딧 띠: 칸 폭 = 이미지 비율(render.py가 flex 값 지정) */
+.mx-strip{display:flex;align-items:flex-end}
+.mx-strip .vzc{min-width:0}
+@media (max-width:720px){
+  .mx-strip .vzc:nth-child(n+4){display:none}
+}

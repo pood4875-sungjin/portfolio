@@ -1,0 +1,139 @@
+/* 무신사 2.0 케이스 실측 좌표(1440 기준 px)를 화면 폭 비례 CSS(--u = 1440에서 7.488px)로 바꾼다.
+
+사용: /opt/homebrew/bin/python3.14 tools/mx_css.py  → layouts/plusx/static/plusx-mxt.css
+좌표 근거: ~/career-2026/portfolio/research-1125/detail-replica-spec.md §2, shots/_pick1.jpg·_sheet-plusx-musinsa.jpg */
+
+.is-mxt{--u:max(.52vw,6.656px);background:#101010!important;color:#fff}
+.mxt{background:#101010;color:#fff;overflow:hidden;--r-fg:#f2f2f2;--r-sub:#a3a7ae;--r-line:rgba(255,255,255,.12);--vz-card:#232427;--vz-soft:#1a1a1a}
+.mxt section{position:relative}
+.mxt .m-title{margin:0;font-size:calc(var(--u) * 4.54);line-height:1.353;font-weight:500;letter-spacing:-.02em;word-break:keep-all}
+.mxt .m-l{margin:0;font-size:calc(var(--u) * 8.01);line-height:1;font-weight:600;letter-spacing:-.035em}
+.mxt .m-xl{margin:0;font-size:calc(var(--u) * 16.03);line-height:.983;font-weight:500;letter-spacing:-.045em}
+.mxt .m-text{margin:calc(var(--u) * 3.2) 0 0;font-size:max(14px,calc(var(--u) * 2.003));line-height:1.467;color:#bdbdbd;word-break:keep-all}
+.mxt .m-note{margin:calc(var(--u) * 2.4) 0 0;font-size:max(12px,calc(var(--u) * 1.736));color:#8a8a8a}
+/* 이미지 칸 (모서리 9) */
+.mxt .m-im{position:absolute;margin:0;border-radius:calc(var(--u) * 1.202);overflow:hidden;background:#1a1a1a}
+.mxt .m-im>img{position:absolute;inset:0;width:100%;height:100%}
+.mxt .m-im .vz-vid{position:absolute;inset:0;aspect-ratio:auto;height:100%;background:#1a1a1a}
+.mxt .m-im .vz-vid video{width:100%;height:100%;object-fit:cover}
+.mxt .m-block{display:flex;align-items:center;justify-content:center}
+.mxt .m-block>*{width:100%;margin:0}
+.mxt .m-block .pc-stage,.mxt .m-block .lp-stage{background:transparent!important;padding:6% 8%}
+.mxt .m-phones{display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.mxt .m-ph-row{display:flex;gap:4%;width:78%;justify-content:center;align-items:center}
+.mxt .m-ph-row .vz-phone{flex:1;max-width:32%}
+.mxt .m-ph-row .vz-phone:nth-child(2){transform:translateY(-6%)}
+/* s00 Cover */
+.mxt .m0{padding:calc(var(--u) * 14) 0 0}
+.mxt .m0-head{display:flex;justify-content:space-between;align-items:flex-start;padding:0 calc(var(--u) * 6.4)}
+.mxt .m0-word{margin:0;font-size:calc(var(--u) * 9.6);line-height:1;font-weight:600;letter-spacing:-.04em}
+.mxt .m0-sub{margin:calc(var(--u) * 1.6) 0 0;font-size:max(13px,calc(var(--u) * 2.003));color:#fff}
+.mxt .m0-c{margin:0;font-size:max(12px,calc(var(--u) * 2.003));color:#8a8a8a}
+.mxt .m0-cover{position:relative;display:block;width:calc(var(--u) * 185.9);margin:calc(var(--u) * 8) auto 0;border-radius:calc(var(--u) * 1.603)}
+/* s01 오른쪽 끝에 붙은 그림: 왼쪽 모서리만 둥글게 */
+.mxt .m1-img{border-radius:calc(var(--u) * 1.202) 0 0 calc(var(--u) * 1.202)}
+/* s02 카드 */
+.mxt .m2-card{position:absolute;aspect-ratio:701/809;background:#e9e9e9;color:#111;border-radius:calc(var(--u) * 1.202);padding:calc(var(--u) * 6.4) calc(var(--u) * 4.8);display:flex;flex-direction:column;justify-content:space-between}
+.mxt .m2-list{list-style:none;margin:0;padding:0 0 0 calc(var(--u) * 2.6);font-size:calc(var(--u) * 3.6);line-height:1.25;font-weight:600;letter-spacing:-.02em}
+.mxt .m2-list li{color:#b9b9b9;margin-top:calc(var(--u) * 2)}
+.mxt .m2-list li.is-on{color:#111;position:relative}
+.mxt .m2-list li.is-on::before{content:"";position:absolute;left:calc(var(--u) * -2.6);top:.32em;border-left:calc(var(--u) * 1.3) solid #111;border-top:calc(var(--u) * .8) solid transparent;border-bottom:calc(var(--u) * .8) solid transparent}
+.mxt .m2-ap div{margin-top:calc(var(--u) * 3)}
+.mxt .m2-ap span{display:block;font-size:max(11px,calc(var(--u) * 1.6));color:#666}
+.mxt .m2-ap b{display:block;margin-top:4px;font-size:calc(var(--u) * 3.2);font-weight:600;letter-spacing:-.02em}
+/* s04 원칙 목록 */
+.mxt .m4-list{position:absolute;list-style:none;margin:0;padding:0;display:grid;gap:calc(var(--u) * 4.4)}
+.mxt .m4-list b{display:block;font-size:calc(var(--u) * 3.2);font-weight:500;letter-spacing:-.02em}
+.mxt .m4-list span{display:block;margin-top:calc(var(--u) * .8);font-size:max(13px,calc(var(--u) * 1.85));color:#8a8a8a}
+/* s10 */
+.mxt .m10-stage{position:absolute}
+.mxt .m10-stage .m-im{position:relative;width:100%}
+.mxt .m10-c{position:absolute;left:0;right:0;bottom:calc(var(--u) * 12);text-align:center}
+.mxt .m10-c .m-text{max-width:calc(var(--u) * 80.8);margin-left:auto;margin-right:auto}
+/* s17 크레딧 */
+.mxt .m17{padding:calc(var(--u) * 14) 0}
+.mxt .m17-strip{display:grid;grid-template-columns:200fr 266fr 267fr 266fr 200fr;gap:calc(var(--u) * 8);align-items:center;margin:0 calc(var(--u) * -4)}
+.mxt .m17-strip .m-im{position:relative}
+.mxt .m17-src{margin:calc(var(--u) * 1.6) calc(var(--u) * 6.4) 0 0;text-align:right;font-size:12px;color:#8a8a8a}
+.mxt .m17-b{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--u) * 13) calc(var(--u) * 10) 0}
+.mxt .m17-t{margin:0;font-size:calc(var(--u) * 5.2);line-height:1.1;font-weight:600;color:#ebebeb;letter-spacing:-.02em}
+.mxt .m17-mark{width:calc(var(--u) * 18);height:calc(var(--u) * 18);fill:none;stroke:#555;stroke-width:.6}
+.mxt .m17-cols{display:flex;gap:calc(var(--u) * 14);margin:calc(var(--u) * 10) calc(var(--u) * 10) 0}
+.mxt .m17-cols dt{font-size:max(12px,calc(var(--u) * 2));font-weight:600;margin-bottom:calc(var(--u) * 1.6)}
+.mxt .m17-cols dd{margin:0;font-size:max(12px,calc(var(--u) * 2));line-height:1.6;color:#bdbdbd;max-width:calc(var(--u) * 36);word-break:keep-all}
+/* Next (디파이 wdNext) */
+.mxt .m-next{border-top:1px solid rgba(255,255,255,.12)}
+.mxt .m-next a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:calc(var(--u) * 14) 0 calc(var(--u) * 16);color:#fff;text-decoration:none;text-align:center}
+.mxt .m-next .m-im{position:relative;width:min(640px,80%);margin-bottom:calc(var(--u) * 3)}
+.mxt .m-next span{font-size:12px;letter-spacing:.12em;color:#8a8a8a}
+.mxt .m-next b{font-size:calc(var(--u) * 4.5);font-weight:500}
+.mxt .m-next i{font-style:normal;color:#8a8a8a;transition:transform .3s}
+.mxt .m-next a:hover i{transform:translateX(8px);color:#fff}
+/* 모션: 글 = 페이드(.fadein), 그림 = 100px 올라오기(.fadein-up), 커버·풀폭 = 확대에서 제자리(.zoom-out) */
+.js .mxt .m-fade{opacity:0;transition:opacity 1s ease}
+.js .mxt .m-up,.js .mxt section>.m-im:not(.m-zoom){opacity:0;translate:0 calc(var(--u) * 13.35);transition:opacity 1s ease,translate 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .mxt .m-zoom>img,.js .mxt .m-zoom .vz-vid{scale:1.12;transition:scale 1.6s cubic-bezier(.2,.7,.2,1)}
+.js .mxt .mx-in{opacity:1!important;translate:0 0!important}
+.js .mxt .m-zoom.mx-in>img,.js .mxt .m-zoom.mx-in .vz-vid{scale:1}
+/* 폰 여러 대 순차 등장 (.animated-container) */
+.js .mxt .m-phones .vz-phone{opacity:0;translate:0 calc(var(--u) * 8);transition:opacity .8s ease,translate 1s cubic-bezier(.2,.7,.2,1)}
+.js .mxt .m-phones.mx-in .vz-phone{opacity:1;translate:0 0}
+.js .mxt .m-phones.mx-in .vz-phone:nth-child(2){transition-delay:.15s}.js .mxt .m-phones.mx-in .vz-phone:nth-child(3){transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){.js .mxt .m-fade,.js .mxt .m-up,.js .mxt section>.m-im{opacity:1;translate:0 0;transition:none}.js .mxt .m-zoom>img{scale:1}}
+
+.mxt .m1{height:calc(var(--u) * 98.024)}
+.mxt .m2{height:calc(var(--u) * 163.862)}
+.mxt .m3{height:calc(var(--u) * 194.044)}
+.mxt .m4{height:calc(var(--u) * 263.355)}
+.mxt .m5{height:calc(var(--u) * 308.360)}
+.mxt .m6{height:calc(var(--u) * 290.198)}
+.mxt .m7{height:calc(var(--u) * 213.141)}
+.mxt .m9{height:calc(var(--u) * 199.519)}
+.mxt .m10{height:calc(var(--u) * 273.638)}
+.mxt .m11{height:calc(var(--u) * 248.798)}
+.mxt .m12{height:calc(var(--u) * 274.038)}
+.mxt .m17{height:calc(var(--u) * 187.901)}
+.mxt .m1-txt{position:absolute;left:calc(var(--u) * 10.016);top:calc(var(--u) * 14.022);width:calc(var(--u) * 77.190)}
+.mxt .m1-img{position:absolute;left:calc(var(--u) * 115.919);top:calc(var(--u) * 14.022);width:calc(var(--u) * 76.389)}
+.mxt .m2 .m-xl{position:absolute;left:calc(var(--u) * 10.016);top:calc(var(--u) * 14.022);width:calc(var(--u) * 120.192)}
+.mxt .m2-card{position:absolute;left:calc(var(--u) * 92.281);top:calc(var(--u) * 41.400);width:calc(var(--u) * 93.616)}
+.mxt .m2-img{position:absolute;left:calc(var(--u) * 33.387);top:calc(var(--u) * 92.682);width:calc(var(--u) * 56.757)}
+.mxt .m3-img{position:absolute;left:calc(var(--u) * 1.202);top:calc(var(--u) * 14.022);width:calc(var(--u) * 189.904)}
+.mxt .m3-txt{position:absolute;left:calc(var(--u) * 10.016);top:calc(var(--u) * 133.547);width:calc(var(--u) * 146.902)}
+.mxt .m4-a{position:absolute;left:calc(var(--u) * 6.410);top:calc(var(--u) * 14.022);width:calc(var(--u) * 56.757)}
+.mxt .m4-list{position:absolute;left:calc(var(--u) * 10.016);top:calc(var(--u) * 94.418);width:calc(var(--u) * 93.483)}
+.mxt .m4-b{position:absolute;left:calc(var(--u) * 129.140);top:calc(var(--u) * 99.225);width:calc(var(--u) * 56.757)}
+.mxt .m4-c{position:absolute;left:calc(var(--u) * 6.410);top:calc(var(--u) * 179.087);width:calc(var(--u) * 56.757)}
+.mxt .m4-d{position:absolute;left:calc(var(--u) * 65.572);top:calc(var(--u) * 179.087);width:calc(var(--u) * 56.757)}
+.mxt .m5-a{position:absolute;left:calc(var(--u) * 10.016);top:calc(var(--u) * 14.022);width:calc(var(--u) * 68.510)}
+.mxt .m5-i1{position:absolute;left:calc(var(--u) * 129.140);top:calc(var(--u) * 14.022);width:calc(var(--u) * 56.757)}
+.mxt .m5-i2{position:absolute;left:calc(var(--u) * 6.410);top:calc(var(--u) * 81.063);width:calc(var(--u) * 88.408)}
+.mxt .m5-b{position:absolute;left:calc(var(--u) * 129.140);top:calc(var(--u) * 142.361);width:calc(var(--u) * 57.425)}
+.mxt .m5-i3{position:absolute;left:calc(var(--u) * 129.140);top:calc(var(--u) * 223.024);width:calc(var(--u) * 56.757)}
+.mxt .m6-a{position:absolute;left:calc(var(--u) * 10.016);top:calc(var(--u) * 14.022);width:calc(var(--u) * 93.483)}
+.mxt .m6-i1{position:absolute;left:calc(var(--u) * 6.410);top:calc(var(--u) * 45.139);width:calc(var(--u) * 56.757)}
+.mxt .m6-i2{position:absolute;left:calc(var(--u) * 97.489);top:calc(var(--u) * 45.139);width:calc(var(--u) * 88.408)}
+.mxt .m6-i3{position:absolute;left:calc(var(--u) * 6.410);top:calc(var(--u) * 163.328);width:calc(var(--u) * 179.487)}
+.mxt .m7-a{position:absolute;left:calc(var(--u) * 10.016);top:calc(var(--u) * 14.022);width:calc(var(--u) * 146.902)}
+.mxt .m7-i{position:absolute;left:calc(var(--u) * 2.404);top:calc(var(--u) * 48.878);width:calc(var(--u) * 187.500)}
+.mxt .m9-a{position:absolute;left:calc(var(--u) * 6.410);top:calc(var(--u) * 14.022);width:calc(var(--u) * 88.408)}
+.mxt .m9-b{position:absolute;left:calc(var(--u) * 6.410);top:calc(var(--u) * 75.454);width:calc(var(--u) * 179.487)}
+.mxt .m10-a{position:absolute;left:calc(var(--u) * 10.016);top:calc(var(--u) * 14.022);width:calc(var(--u) * 120.192)}
+.mxt .m10-stage{position:absolute;left:calc(var(--u) * 2.404);top:calc(var(--u) * 71.848);width:calc(var(--u) * 187.500)}
+.mxt .m11-a{position:absolute;left:calc(var(--u) * 6.410);top:calc(var(--u) * 14.022);width:calc(var(--u) * 92.548)}
+.mxt .m11-b{position:absolute;left:calc(var(--u) * 101.362);top:calc(var(--u) * 14.022);width:calc(var(--u) * 92.548)}
+.mxt .m11-c{position:absolute;left:calc(var(--u) * 2.404);top:calc(var(--u) * 124.599);width:calc(var(--u) * 187.500)}
+.mxt .m12-ph{position:absolute;left:calc(var(--u) * 6.410);top:calc(var(--u) * 14.022);width:calc(var(--u) * 114.850)}
+.mxt .m12-a{position:absolute;left:calc(var(--u) * 129.140);top:calc(var(--u) * 101.496);width:calc(var(--u) * 56.757)}
+.mxt .m12-i1{position:absolute;left:calc(var(--u) * 6.410);top:calc(var(--u) * 151.976);width:calc(var(--u) * 88.408)}
+.mxt .m12-i2{position:absolute;left:calc(var(--u) * 129.140);top:calc(var(--u) * 191.774);width:calc(var(--u) * 56.757)}
+/* 좁은 화면: 절대 배치를 풀고 위에서 아래로 */
+@media (max-width:1000px){
+  .is-mxt{--u:6.656px}
+  .mxt section{height:auto!important;padding:56px 16px 0}
+  .mxt section>*{position:relative!important;left:auto!important;top:auto!important;width:100%!important;margin-top:16px}
+  .mxt .m2-img,.mxt .m4-a,.mxt .m4-b,.mxt .m4-c,.mxt .m4-d,.mxt .m5-i1,.mxt .m5-i3,.mxt .m6-i1,.mxt .m12-i2{width:70%!important}
+  .mxt .m-xl{font-size:52px}.mxt .m-l{font-size:34px}.mxt .m-title{font-size:22px}.mxt .m0-word{font-size:44px}
+  .mxt .m0-cover{width:calc(100% - 32px)}
+  .mxt .m17-b,.mxt .m17-cols{flex-direction:column;gap:20px;padding-left:0;margin-left:0}
+}
