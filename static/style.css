@@ -1470,3 +1470,6 @@ html[data-theme=dark] .bp-ig{--vz-card:#1b1e23;--vz-soft:#15171b;--r-line:rgba(2
 /* CJ: 썸네일 4개 = 2열 */
 @media (min-width:901px){.is-index .board-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 24px}.is-index .item-img{aspect-ratio:16/10}}
 .is-index .pv-all{margin:0 var(--pad) 32px;display:flex;justify-content:flex-end}
+/* 12-10 블로그 그림 = 녹화 영상 */
+.bs-cell.is-vid .vz-vid{display:block;width:100%}
+.bs-cell.is-vid video{display:block;width:100%;height:auto}
