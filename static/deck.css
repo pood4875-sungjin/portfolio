@@ -3262,3 +3262,47 @@ br.sbr{display:block;content:"";margin-top:.35em}
 /* 12-13 마무리 문장 행간 줄임 */
 .hl .sl:is(.sl-stmt) .rf-st.is-prose h2{line-height:1.45!important}
 .hl .sl:is(.sl-stmt) .rf-st.is-prose h2 br.sbr{margin-top:0}
+/* 12-13 좌우 나눔: 왼쪽 머리+키워드 카드, 오른쪽 기존 화면 2장 */
+.v-spl{position:absolute;inset:0;display:grid;grid-template-columns:calc(800*var(--u)) 1fr;column-gap:calc(90*var(--u));align-items:center;padding:calc(110*var(--u)) calc(120*var(--u)) calc(90*var(--u));box-sizing:border-box}
+.v-spl .v-hd{position:static;width:auto}
+.v-spl-c{list-style:none;margin:calc(52*var(--u)) 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:calc(16*var(--u))}
+.v-spl-c li{background:#f3f4f6;border-radius:calc(20*var(--u));padding:calc(28*var(--u)) calc(30*var(--u)) calc(30*var(--u));display:flex;flex-direction:column;gap:calc(10*var(--u))}
+.v-spl-c span{font-size:calc(18*var(--u));color:#666;letter-spacing:-.02em}
+.v-spl-c b{font-size:calc(36*var(--u));font-weight:700;letter-spacing:-.03em;color:#111;line-height:1.2}
+.v-spl-r{display:flex;flex-direction:column;gap:calc(30*var(--u))}
+.v-sp-f{margin:0}
+.v-sp-f figcaption{font-size:calc(17*var(--u));color:#666;margin:0 0 calc(10*var(--u))}
+.v-sp-f figcaption::before{content:"• "}
+.v-sp-f>div{height:calc(360*var(--u));border-radius:calc(12*var(--u));overflow:hidden;box-shadow:0 calc(12*var(--u)) calc(36*var(--u)) rgba(0,0,0,.12),0 0 0 1px rgba(0,0,0,.06)}
+.v-sp-f img{width:100%;height:100%;object-fit:cover;display:block}
+/* 12-13 흰 장의 원형 = 연회색 원 */
+.hl .sl:not(.is-pt):not(.is-bk) .rf-dr li{background:#f3f4f6}
+/* 12-13 사이트맵: 채용도 다른 메뉴와 같은 칸, 외부 링크는 아래 작게 */
+.sm-m>li>b.is-x{background:color-mix(in srgb,var(--ac) 10%,#fff)!important;color:var(--ac-t)!important;flex-direction:column;gap:calc(4*var(--u))}
+.sm-m>li>b em.xl{display:block;font-style:normal;font-size:calc(14*var(--u));font-weight:500;opacity:.7;margin:0}
+/* 12-13 깊이 표: 머리 글자 = 점 위 가운데, 축 안내(얕게→깊게), 범례 */
+.dp-tb .dp-ax{width:auto!important;display:block;text-align:center;border:0;padding:0 0 calc(2*var(--u))!important}
+.dp-axl{font-size:calc(16*var(--u));color:rgba(17,17,17,.45);font-weight:500;align-self:end;padding-bottom:calc(2*var(--u))}
+.dp-arr{display:flex;align-items:center;gap:calc(12*var(--u));font-size:calc(14*var(--u));color:rgba(17,17,17,.45);padding:0 calc(20*var(--u));margin-top:calc(-20*var(--u))}
+.dp-arr i{flex:1;height:1px;background:rgba(17,17,17,.25);position:relative}
+.dp-arr i::after{content:"";position:absolute;right:0;top:calc(-4*var(--u));border:calc(4.5*var(--u)) solid transparent;border-left:calc(7*var(--u)) solid rgba(17,17,17,.35);border-right:0}
+.dp-c::before{height:2px;margin-top:0;top:calc(50% - 1px)}
+.dp-lg{display:flex;justify-content:center;gap:calc(32*var(--u));margin:calc(44*var(--u)) 0 0;font-size:calc(16*var(--u));color:rgba(17,17,17,.6)}
+.dp-lg span{display:inline-flex;align-items:center;gap:calc(10*var(--u))}
+.dp-lg i{display:inline-block;width:calc(12*var(--u));height:calc(12*var(--u));border-radius:50%;background:var(--ac)}
+.dp-lg i.is-end{width:calc(18*var(--u));height:calc(18*var(--u));box-shadow:0 0 0 calc(5*var(--u)) color-mix(in srgb,var(--ac) 18%,transparent)}
+/* 12-13 성과 카드: 전→후 꼬리표 없이 문장이 제목 */
+.v-chg.is-pl h3{padding-top:calc(64*var(--u));font-size:calc(36*var(--u));line-height:1.3;letter-spacing:-.03em;color:var(--ac)}
+.v-chg.is-pl li>p:last-child{margin-top:calc(22*var(--u))}
+/* 12-13 개선 전·후 한 쌍: 꼬리표·화면을 세로 가운데로 */
+.v-ba.is-pair .v-ba-h{justify-content:center!important;padding:calc(60*var(--u)) calc(70*var(--u)) 0!important}
+/* 12-13 PC 세로 기둥: 브라우저 창 머리로 PC 화면임을 표시 (기둥이 컨테이너라 cqw = 기둥 너비 기준) */
+.v-tall.is-pc .v-tl{position:relative;background:#2a2a2d;border-radius:2.6cqw 2.6cqw 0 0}
+.v-pcb{position:absolute;left:0;right:0;top:0;height:9cqw;display:flex;align-items:center;gap:1.8cqw;padding:0 3.6cqw;background:#2f2f33;box-sizing:border-box;z-index:2}
+.v-pcb i{width:2.5cqw;height:2.5cqw;border-radius:50%;background:#ff5f57;flex:none}
+.v-pcb i:nth-child(2){background:#febc2e}.v-pcb i:nth-child(3){background:#28c840}
+.v-pcb span{margin-left:2.6cqw;flex:1;height:5.4cqw;border-radius:1.4cqw;background:#1c1c1f;color:rgba(255,255,255,.5);font-size:2.9cqw;display:flex;align-items:center;justify-content:center;letter-spacing:0}
+.v-tall.is-pc .v-tl.is-vd video{top:9cqw;height:calc(100% - 9cqw)}
+/* 12-13 흰 장의 성과 카드 */
+.hl .sl:not(.is-bk) .v-chg li{background:#f3f4f6}
+.hl .sl:not(.is-bk) .v-chg li>p:last-child{color:#555}
