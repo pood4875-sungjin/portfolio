@@ -3353,3 +3353,31 @@ br.sbr{display:block;content:"";margin-top:.35em}
 .v-pcw .v-pcb i{width:1.9cqw;height:1.9cqw}
 .v-pcw .v-pcb span{height:3.6cqw;margin-left:2cqw;border-radius:1cqw}
 .v-pcg{grid-template-columns:repeat(2,calc(500*var(--u)));margin-top:calc(34*var(--u))}
+.v-sp-f>div{border-radius:0!important}
+.dt-tb.is-gen{width:calc(1200*var(--u))}
+.dt-tb.is-gen tbody th{width:calc(260*var(--u))}
+.dt-tb.is-gen tbody td:last-child{width:calc(260*var(--u));font-weight:600;color:var(--ac)}
+.hl .sl.is-bk .dt-tb{color:#fff}
+.hl .sl.is-bk .dt-tb th,.hl .sl.is-bk .dt-tb td{border-bottom-color:rgba(255,255,255,.16)}
+.hl .sl.is-bk .dt-tb thead th{color:rgba(255,255,255,.55);border-bottom-color:rgba(255,255,255,.8)}
+.hl .sl.is-bk .dt-tb tbody td{color:rgba(255,255,255,.75)}
+.v-pcg{grid-template-columns:repeat(3,calc(540*var(--u)));margin-top:calc(70*var(--u))}
+.v-pcg{margin-top:calc(150*var(--u))}
+/* 12-13 생성 소재 모음 */
+.adg{display:flex;gap:calc(36*var(--u));justify-content:center;align-items:flex-start;margin-top:calc(56*var(--u))}
+.adg-f{margin:0;display:flex;flex-direction:column;gap:calc(10*var(--u))}
+.adg-f figcaption{display:flex;gap:calc(10*var(--u));align-items:baseline;font-size:calc(16*var(--u));letter-spacing:-.02em;color:#111;white-space:nowrap}
+.adg-f figcaption b{font-weight:600}
+.adg-f figcaption span{color:#888;font-variant-numeric:tabular-nums}
+.adg-f img{display:block;width:100%;height:auto;box-shadow:0 calc(8*var(--u)) calc(24*var(--u)) rgba(0,0,0,.10),0 0 0 1px rgba(0,0,0,.06)}
+.adg-tl{display:flex;gap:calc(24*var(--u));align-items:flex-start}
+.adg-tl .adg-f:first-child{width:calc(400*var(--u))}
+.adg-tl .adg-f:last-child{width:calc(160*var(--u))}
+.adg-wd{width:calc(900*var(--u));display:flex;flex-direction:column;gap:calc(22*var(--u))}
+.adg-rw{display:flex;gap:calc(24*var(--u))}
+.adg-rw .adg-f:first-child{flex:792}.adg-rw .adg-f:last-child{flex:640}
+.adg{margin-top:calc(44*var(--u))}
+.adg-tl .adg-f:first-child{width:calc(340*var(--u))}
+.adg-tl .adg-f:last-child{width:calc(136*var(--u))}
+.adg-wd{width:calc(820*var(--u))}
+.adg-tl .adg-f figcaption{flex-direction:column;gap:calc(2*var(--u))}.adg-wd .adg-f figcaption{min-height:0}
