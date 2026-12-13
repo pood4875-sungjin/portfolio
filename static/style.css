@@ -1552,3 +1552,9 @@ html[data-theme=dark] .bp-cta a:focus-visible{outline-color:#fff}
 @media (min-width:1920px){.is-index .visual-title{font-size:291px}}
 .is-index .visual-desc{margin-bottom:60px}
 @media (min-width:901px){.is-index .visual-desc{max-width:none;width:calc((100% - 40px)/3)}}
+/* 12-13 홈 제목 두 줄 행간 넓힘(j 꼬리가 아래 줄에 닿지 않게) */
+.is-index .vt-1{margin-bottom:.5vw}
+@media (min-width:1920px){.is-index .vt-1{margin-bottom:10px}}
+/* 12-13 커서 원: 테두리 없이, 작게, 마우스에 더 가깝게 */
+.item-cur{width:64px;height:64px;margin:6px 0 0 6px;border:0;box-shadow:0 6px 20px rgba(0,0,0,.16)}
+.item-cur svg{width:20px;height:20px}

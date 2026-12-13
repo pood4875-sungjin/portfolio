@@ -3256,3 +3256,9 @@ html.is-embed .dk-say{display:none}
 html.is-embed .oc-lk{display:none}
 /* 12-10 문장 끝 줄바꿈 뒤 살짝 띄움 */
 br.sbr{display:block;content:"";margin-top:.35em}
+/* 12-13 표지: 제목과 설명 사이 여백 줄임 */
+.oc-t{line-height:1.24}
+.oc-o{margin-top:calc(18*var(--u))}
+/* 12-13 마무리 문장 행간 줄임 */
+.hl .sl:is(.sl-stmt) .rf-st.is-prose h2{line-height:1.45!important}
+.hl .sl:is(.sl-stmt) .rf-st.is-prose h2 br.sbr{margin-top:0}
