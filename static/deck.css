@@ -3161,7 +3161,7 @@ body.is-site{background:#fff;color:#111}
 em.xl{display:block;margin-top:calc(6*var(--u));font-style:normal;font-size:calc(14*var(--u));font-weight:500;letter-spacing:0;opacity:.6}
 .gw-x em.xl{color:var(--ac-t);opacity:.8}
 .ia.gw .ia-cv{color:var(--ac)!important;opacity:1!important}
-.ia.gw .ia-cv path[stroke]{stroke-width:2px!important}
+.ia.gw .ia-cv path[stroke]{stroke-width:1px!important}
 /* 12-10 CJ: 개요형(왼쪽 글 · 오른쪽 흐름) 위아래 가운데 · 강조 · 세미볼드 */
 .v-ov{align-items:center!important}
 .v-s strong{font-weight:600;color:var(--fg,#111)}
@@ -3306,3 +3306,50 @@ br.sbr{display:block;content:"";margin-top:.35em}
 /* 12-13 흰 장의 성과 카드 */
 .hl .sl:not(.is-bk) .v-chg li{background:#f3f4f6}
 .hl .sl:not(.is-bk) .v-chg li>p:last-child{color:#555}
+.hl .sl:not(.is-bk) .v-chg.is-pl h3{color:#111}
+/* 12-13 온사이트 기기별 정보 표 */
+.dt-tb{width:calc(1440*var(--u));margin:calc(60*var(--u)) auto 0;border-collapse:collapse;font-size:calc(20*var(--u));letter-spacing:-.02em;color:#111}
+.dt-tb th,.dt-tb td{padding:calc(26*var(--u)) calc(24*var(--u));border-bottom:1px solid #e3e5e8;text-align:left;vertical-align:middle}
+.dt-tb thead th{font-size:calc(17*var(--u));font-weight:600;color:#777;border-bottom:2px solid #111;padding-top:0}
+.dt-tb tbody th{font-size:calc(24*var(--u));font-weight:700;white-space:nowrap}
+.dt-tb tbody td{color:#555}
+.dt-tb .is-c{text-align:center;width:calc(150*var(--u))}
+.dt-ck{display:inline-block;width:calc(30*var(--u));height:calc(30*var(--u));border-radius:50%;background:var(--ac);position:relative;vertical-align:middle}
+.dt-ck::after{content:"";position:absolute;left:calc(10*var(--u));top:calc(6*var(--u));width:calc(7*var(--u));height:calc(13*var(--u));border:solid #fff;border-width:0 calc(2.5*var(--u)) calc(2.5*var(--u)) 0;transform:rotate(45deg)}
+.dt-no{display:inline-block;width:calc(14*var(--u));height:2px;background:#d4d7db;vertical-align:middle}
+/* 12-13 그룹 배경: 오른쪽 화면 폭 좁히고 아래까지 보이게 (가로 맞춤, 위에서부터) */
+.v-spl{grid-template-columns:calc(800*var(--u)) calc(700*var(--u));justify-content:center;column-gap:calc(110*var(--u))}
+.v-sp-f>div{height:calc(390*var(--u))}
+.v-sp-f img{height:auto!important;object-fit:initial!important}
+.v-spl-r{gap:calc(24*var(--u))}
+/* 12-13 원형 안 번호 대신 짧은 꼬리표 */
+.rf-dr li em.is-tx{width:auto;height:auto;padding:calc(6*var(--u)) calc(14*var(--u));border-radius:999px;background:var(--ac);color:var(--on-ac,#fff);font-size:calc(15*var(--u))}
+.hl .sl.is-bk .rf-dr li{background:#232325;color:#fff}
+.hl .sl.is-bk .rf-dr li p{color:rgba(255,255,255,.7)}
+.gw-x li{border-width:1px!important}
+/* 12-13 IA + 게이트웨이 한 장 */
+.iag{width:calc(1400*var(--u));margin:calc(44*var(--u)) auto 0;display:flex;flex-direction:column;align-items:stretch}
+.iag .sm-r{display:flex;gap:calc(14*var(--u));align-items:baseline;justify-content:center;width:calc(520*var(--u))}
+.iag .sm-r small{font-size:calc(17*var(--u));font-weight:500;opacity:.85}
+.iag .sm-m{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:calc(24*var(--u))}
+.iag .sm-m>li>b{display:flex}
+.iag-l{margin:calc(44*var(--u)) 0 0;text-align:center;font-size:calc(16*var(--u));color:#888;letter-spacing:-.02em}
+.iag .iag-cv{height:calc(56*var(--u));margin-top:calc(6*var(--u));color:var(--ac)!important}
+.iag .gw-x{margin-top:calc(6*var(--u))}
+.iag .gw-x li{min-height:calc(104*var(--u))}
+.iag .sm-r{align-items:center!important;margin:0 auto}
+/* 12-13 다크 장 성과 카드 제목 = 흰색 */
+.hl .sl.is-bk .v-chg.is-pl h3{color:#fff}
+/* 12-13 PC 장: HTML은 가로 브라우저 창 2×2, PDF 캡처(.is-cap)·인쇄는 세로 기둥 */
+.v-top.has-land .v-tall{display:none}
+.v-pcg{display:grid;grid-template-columns:repeat(2,calc(540*var(--u)));gap:calc(18*var(--u)) calc(24*var(--u));justify-content:center;margin-top:calc(40*var(--u))}
+.v-pcw{margin:0;position:relative;container-type:inline-size;border-radius:calc(12*var(--u));overflow:hidden;background:#2a2a2d;box-shadow:0 calc(14*var(--u)) calc(40*var(--u)) rgba(0,0,0,.35)}
+.v-pcw .v-pcb{position:relative;height:calc(30*var(--u))}
+.v-pcw video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;background:#000}
+.is-cap .v-top.has-land .v-tall{display:grid}
+.is-cap .v-pcg{display:none}
+@media print{.v-top.has-land .v-tall{display:grid}.v-pcg{display:none}}
+.v-pcw .v-pcb{position:relative;top:auto;height:6cqw;gap:1.3cqw;padding:0 2.4cqw}
+.v-pcw .v-pcb i{width:1.9cqw;height:1.9cqw}
+.v-pcw .v-pcb span{height:3.6cqw;margin-left:2cqw;border-radius:1cqw}
+.v-pcg{grid-template-columns:repeat(2,calc(500*var(--u)));margin-top:calc(34*var(--u))}
