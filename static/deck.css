@@ -3381,3 +3381,8 @@ br.sbr{display:block;content:"";margin-top:.35em}
 .adg-tl .adg-f:last-child{width:calc(136*var(--u))}
 .adg-wd{width:calc(820*var(--u))}
 .adg-tl .adg-f figcaption{flex-direction:column;gap:calc(2*var(--u))}.adg-wd .adg-f figcaption{min-height:0}
+.adg-tl .adg-f:first-child{width:calc(380*var(--u))}
+.adg-tl .adg-f:last-child{width:calc(152*var(--u))}
+.adg-wd{width:calc(840*var(--u))}
+.adg-rw .adg-f{min-width:0}
+.adg-tl .adg-f:last-child{width:calc(148*var(--u))}
