@@ -3390,3 +3390,21 @@ br.sbr{display:block;content:"";margin-top:.35em}
 .pf-ct a{font-size:calc(14*var(--u));opacity:.5;color:inherit;text-decoration:none}
 .pf-me a{color:inherit;text-decoration:none}
 @media (max-width:900px){.is-site .pf-ct a{font-size:14px!important}}
+/* 12-14 제출 PDF 전용 사이트 안내 장(웹에선 숨김, 캡처 .is-cap 에서만) */
+.sl.is-pdfonly{display:none}
+.is-cap .sl.is-pdfonly{display:block}
+.pf-wb{background:#000;color:#fff}
+.pf-wb .pf-top{color:#fff;opacity:.6}
+.pf-wl{position:absolute;left:calc(48*var(--u));top:calc(150*var(--u));margin:0;font-size:calc(92*var(--u));line-height:1.22;font-weight:700;letter-spacing:-.04em}
+.pf-ws{position:absolute;left:calc(48*var(--u));top:calc(400*var(--u));margin:0;font-size:calc(26*var(--u));line-height:1.5;letter-spacing:-.02em;opacity:.6}
+.pf-wa{position:absolute;left:calc(48*var(--u));top:calc(500*var(--u));display:flex;align-items:center;gap:calc(28*var(--u));padding:calc(36*var(--u)) calc(44*var(--u));border-radius:calc(24*var(--u));background:#fff;color:#000;text-decoration:none;letter-spacing:-.03em}
+.pf-wa span{font-size:calc(44*var(--u));font-weight:700}
+.pf-wa em{font-style:normal;font-size:calc(30*var(--u));font-weight:500;opacity:.55}
+.pf-wa svg{width:calc(48*var(--u));height:calc(48*var(--u))}
+.pf-wq{position:absolute;right:calc(48*var(--u));top:calc(150*var(--u));display:flex;flex-direction:column;align-items:center;gap:calc(20*var(--u));color:#fff;text-decoration:none}
+.pf-wq img{width:calc(380*var(--u));height:calc(380*var(--u));display:block}
+.pf-wq span{font-size:calc(22*var(--u));opacity:.6;letter-spacing:-.02em}
+.pf-wcs{position:absolute;left:calc(48*var(--u));right:calc(48*var(--u));bottom:calc(48*var(--u));display:grid;grid-template-columns:repeat(3,1fr);gap:calc(16*var(--u))}
+.pf-wc{background:#161616;border-radius:calc(20*var(--u));padding:calc(36*var(--u)) calc(36*var(--u)) calc(40*var(--u));display:flex;flex-direction:column;gap:calc(12*var(--u))}
+.pf-wc b{font-size:calc(32*var(--u));font-weight:700;letter-spacing:-.03em}
+.pf-wc span{font-size:calc(22*var(--u));line-height:1.45;opacity:.6;letter-spacing:-.02em}
