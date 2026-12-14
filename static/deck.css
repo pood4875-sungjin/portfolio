@@ -3386,3 +3386,7 @@ br.sbr{display:block;content:"";margin-top:.35em}
 .adg-wd{width:calc(840*var(--u))}
 .adg-rw .adg-f{min-width:0}
 .adg-tl .adg-f:last-child{width:calc(148*var(--u))}
+/* 12-14 표지·마무리 연락처 사이트 링크 */
+.pf-ct a{font-size:calc(14*var(--u));opacity:.5;color:inherit;text-decoration:none}
+.pf-me a{color:inherit;text-decoration:none}
+@media (max-width:900px){.is-site .pf-ct a{font-size:14px!important}}
