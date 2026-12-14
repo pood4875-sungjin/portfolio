@@ -2687,8 +2687,9 @@ body.kk .sl .dk-h .dk-tag{position:static;margin-bottom:calc(10*var(--u))}
   .hl *,.hl *::after{box-shadow:none!important;filter:none!important;text-shadow:none!important}
   .hl .v-mk .v-fm{position:relative;z-index:0;overflow:visible!important}
   .hl .v-mk .v-v{overflow:hidden;outline:1px solid rgba(0,0,0,.08);outline-offset:-1px}
-  .hl .v-mk .v-fm::before{content:"";position:absolute;z-index:-1;left:-6.82%;right:-6.82%;top:-6.82%;bottom:-6.82%;background:url(shadow-l.png) center/100% 100% no-repeat;box-shadow:none!important}
-  .hl .sl.is-bk .v-mk .v-fm::before{background-image:url(shadow-d.png)}
+  /* 12-14 그림자 PNG도 뷰어에서 검은 판·옆 화면 위 회색 띠로 보임 → 인쇄는 그림자 없이 얇은 테두리만 */
+  .hl .v-mk .v-fm{outline:1px solid rgba(0,0,0,.1);outline-offset:0}
+  .hl .sl.is-bk .v-mk .v-fm{outline-color:rgba(255,255,255,.14)}
   .hl .sl.is-bk .v-mk .v-v{outline-color:rgba(255,255,255,.12)}
 }
 /* 12-09 흐름 상자 높이 맞춤 */
@@ -3400,3 +3401,13 @@ br.sbr{display:block;content:"";margin-top:.35em}
 .pf-wa span{font-size:calc(44*var(--u));font-weight:700}
 .pf-wa em{font-style:normal;font-size:calc(30*var(--u));font-weight:500;opacity:.55}
 .pf-wa svg{width:calc(48*var(--u));height:calc(48*var(--u))}
+/* 12-14 PC 목업 머리: 브라우저 창 바(흰 장은 밝게, 검은 장은 어둡게). 전체 높이는 그대로, 화면 높이에서 바만큼 뺌 */
+.v-mk.has-bar{--bh:calc(var(--vh)*var(--a)*var(--u)*.042)}
+.v-fmb{height:var(--bh);display:flex;align-items:center;gap:calc(var(--bh)*.22);padding:0 calc(var(--bh)*.5);background:#ececef;box-sizing:border-box}
+.v-fmb i{width:calc(var(--bh)*.3);height:calc(var(--bh)*.3);border-radius:50%;background:#ff5f57;flex:none}
+.v-fmb i:nth-child(2){background:#febc2e}.v-fmb i:nth-child(3){background:#28c840}
+.v-fmb span{margin-left:calc(var(--bh)*.3);flex:1;height:calc(var(--bh)*.56);border-radius:calc(var(--bh)*.16);background:#fff}
+.is-bk .v-fmb{background:#2f2f33}.is-bk .v-fmb span{background:#1c1c1f}
+.v-mk.has-bar .v-v,.v-mk.has-bar.is-pc .v-v{height:calc(var(--vh)*var(--u) - var(--bh))!important}
+.v-mk.has-bar .v-v :is(img,video):not([style]){object-position:50% 0}
+@media (max-width:720px){.is-site .v-mk.has-bar .v-v{height:auto!important}}
