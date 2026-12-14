@@ -3393,8 +3393,8 @@ br.sbr{display:block;content:"";margin-top:.35em}
 /* 12-14 제출 PDF 전용 사이트 안내 장(웹에선 숨김, 캡처 .is-cap 에서만) */
 .sl.is-pdfonly{display:none}
 .is-cap .sl.is-pdfonly{display:block}
-.pf-wb{background:#000;color:#fff;display:flex;align-items:center}
-.pf-wm{padding:0 calc(120*var(--u));display:flex;flex-direction:column;align-items:flex-start;gap:calc(72*var(--u))}
+.pf-wb{background:#000;color:#fff;display:flex;align-items:center;justify-content:center}
+.pf-wm{padding:0 calc(120*var(--u));display:flex;flex-direction:column;align-items:center;text-align:center;gap:calc(72*var(--u))}
 .pf-wl{margin:0;font-size:calc(88*var(--u));line-height:1.25;font-weight:700;letter-spacing:-.04em}
 .pf-wa{display:flex;align-items:center;gap:calc(28*var(--u));padding:calc(36*var(--u)) calc(44*var(--u));border-radius:calc(24*var(--u));background:#fff;color:#000;text-decoration:none;letter-spacing:-.03em}
 .pf-wa span{font-size:calc(44*var(--u));font-weight:700}
